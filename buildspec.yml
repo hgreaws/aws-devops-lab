@@ -1,0 +1,13 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Build iniciado..."
+  post_build:
+    commands:
+      - aws s3 sync . s3://NOMBRE-DE-TU-BUCKET --delete
+
+artifacts:
+  files:
+    - '**/*'
